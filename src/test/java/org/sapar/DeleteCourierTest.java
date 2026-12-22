@@ -52,7 +52,7 @@ class DeleteCourierTest {
     @DisplayName("Should fail when courier id is missing")
     void shouldFailWhenIdIsMissing() {
         ValidatableResponse response = courierClient.deleteCourier(null);
-        verifyNotFoundError(response, "when id is missing");
+        verifyNotFoundError(response);
     }
 
     @Test
@@ -60,7 +60,7 @@ class DeleteCourierTest {
     void shouldFailWhenIdDoesNotExist() {
         int nonExistentId = 999_999_999;
         ValidatableResponse response = courierClient.deleteCourier(nonExistentId);
-        verifyNotFoundError(response, "when courier is not found");
+        verifyNotFoundError(response);
     }
 
     @Step("Verify 200 status code and ok: true")
@@ -69,8 +69,8 @@ class DeleteCourierTest {
                 .body("ok", equalTo(true));
     }
 
-    @Step("Verify 404 status code and non-empty message {reason}")
-    private void verifyNotFoundError(ValidatableResponse response, String reason) {
+    @Step("Verify 404 status code and non-empty message")
+    private void verifyNotFoundError(ValidatableResponse response) {
         response.statusCode(404)
                 .body("message", notNullValue());
     }
